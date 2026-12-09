@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-153453-33B6-FannesThreeStateRootFidelityHolevoBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every three-state ensemble $\\mathcal E_3=\\{(p_i,\\rho_i)\\}_{i=1}^3$, form the weighted root-fidelity matrix\n\n$$[C_{\\sqrt F}(\\mathcal E_3)]_{ij}=\\sqrt{p_i p_j}\\,\\lVert\\sqrt{\\rho_i}\\sqrt{\\rho_j}\\rVert_1,$$\n\nwhere $\\lVert A\\rVert_1=\\operatorname{Tr}\\sqrt{A^\\dagger A}$ is the trace norm. The von Neumann entropy is $S(X)=-\\operatorname{Tr}(X\\log X)$, with the natural logarithm and $0\\log 0=0$. Prove that\n\n$$\\chi(\\mathcal E_3)=S\\!\\left(\\sum_{i=1}^3 p_i\\rho_i\\right)-\\sum_{i=1}^3 p_i S(\\rho_i)\\le S(C_{\\sqrt F}(\\mathcal E_3)).$$",
+          "title": "Fannes–de Melo–Roga–Życzkowski Conjecture 1 on the three-state root-fidelity Holevo bound",
+          "value": "The bound controls the Holevo quantity of a three-state ensemble through its probability weights and pairwise root fidelities in every finite dimension."
+        },
+        "zh": {
+          "statement": "对任意含三个量子态的系综 $\\mathcal E_3=\\{(p_i,\\rho_i)\\}_{i=1}^3$，定义加权根保真度矩阵\n\n$$[C_{\\sqrt F}(\\mathcal E_3)]_{ij}=\\sqrt{p_i p_j}\\,\\lVert\\sqrt{\\rho_i}\\sqrt{\\rho_j}\\rVert_1,$$\n\n其中 $\\lVert A\\rVert_1=\\operatorname{Tr}\\sqrt{A^\\dagger A}$ 是迹范数。冯诺依曼熵为 $S(X)=-\\operatorname{Tr}(X\\log X)$，采用自然对数并约定 $0\\log 0=0$。证明\n\n$$\\chi(\\mathcal E_3)=S\\!\\left(\\sum_{i=1}^3 p_i\\rho_i\\right)-\\sum_{i=1}^3 p_i S(\\rho_i)\\le S(C_{\\sqrt F}(\\mathcal E_3)).$$",
+          "title": "Fannes–de Melo–Roga–Życzkowski 关于三态系综根保真度 Holevo 上界的猜想 1",
+          "value": "该不等式用三个量子态的概率权重和两两根保真度来控制 Holevo 量，适用于任意有限维。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mark Fannes",
+          "Fernando de Melo",
+          "Wojciech Roga",
+          "Karol Życzkowski"
+        ],
+        "locator": "§3, Conjecture 1, printed and PDF p. 10. Eq. (16) defines the matrix and Eq. (17) states the bound. See Eq. (2), p. 3, for the entropy and Holevo quantity, and Eq. (8), p. 4, for fidelity.",
+        "path": "README.md",
+        "prior_credit": "The four authors prove positivity of the three-state root-fidelity matrix in Proposition 1, crediting collaboration with D. Vanpeteghem. They prove Conjecture 1 for pure states on pp. 10–11, and give weaker three-state bounds in Propositions 3 and 4. The cited fixed TrureTuring theorem proves the unrestricted Conjecture 1.",
+        "revision": "24f23471d09e3185288f03e48d61eb7731515029",
+        "sha256": "b9c5155889a8d4c82005af497279b2dd93c62314d7628b35b29eaff976137248"
+      },
+      "state": "preparing",
+      "target_digest": "8b7a375578081e5cd4ba108c3fcc3d18d2488cf837c270c02efbd7cab5ecb61f"
+    }
+  }
 }

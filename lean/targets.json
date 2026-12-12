@@ -24,6 +24,30 @@
           "value": "该不等式用三个量子态的概率权重和两两根保真度来控制 Holevo 量，适用于任意有限维。"
         }
       },
+      "review": {
+        "boundary_cases": "At dimension zero the trace-one assumption is impossible. At weight zero the corresponding row and column of the weighted matrix vanish. The zero eigenvalues of density matrices and of the weighted matrix contribute zero to entropy.",
+        "correspondence": {
+          "conclusion": "The real Holevo quantity is at most the von Neumann entropy of the weighted three-by-three root-fidelity matrix, in the same direction as Equation Seventeen.",
+          "correspondence": "Fin 3 enumerates the three labels and Fin d indexes the common matrix space. The Lean trace and functional-calculus expressions implement the trace norm and entropy, and the proposition quantifies the complete ensemble.",
+          "definitions": "Equation Two specifies entropy and the Holevo difference. Equation Eight writes fidelity as the square of a trace norm. Equation Sixteen weights the root fidelity by the square root of the product of the two probabilities.",
+          "hypotheses": "The three density matrices are positive semidefinite with unit trace on a common complex finite-dimensional space. Their real probability weights are nonnegative and sum to one.",
+          "reviewer": "site-review-L3FPl1UX5-Nltuuhk8HlB2H5Kpl37H5NsGh63mrI7XM",
+          "scope": "The target covers arbitrary finite dimension and any three mixed or pure states, including singular and repeated states and vanishing weights. The preprint attributes Conjecture One to its four authors and supplies the pure-state case.",
+          "source_statement": "Section Three, Conjecture One, printed and PDF page ten of arXiv version one, asks whether the Holevo quantity of any three-state ensemble of arbitrary dimension is at most the entropy of its weighted root-fidelity matrix."
+        },
+        "dependencies": "The target uses Mathlib matrix positivity, trace, conjugate transpose and continuous functional calculus. Proposition One of the paper gives positivity of the unweighted three-state matrix, which passes to the weighted matrix by diagonal congruence, including at zero weights.",
+        "domains": "The ambient matrices have complex entries. The weight vector, trace norm, entropy and Holevo quantity are real-valued. The output matrix is indexed by the same three labels for rows and columns.",
+        "evidence": {
+          "audit_sha256": "4b58b50d2c56216eea097a3fb2a509b9d7b93fbda6ea8377af6a7a184a676ac7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cb87f35d95eb5c71091a101f67670f95c46edcfe298f7e915ba10dc94f56ff2e"
+        },
+        "nonvacuity": "In dimension one all three states can be the scalar identity with probabilities one third each. Dimension three also admits three orthogonal rank-one projectors with those probabilities.",
+        "preparer": "site-publication-24f23471d09e3185288f03e48d61eb7731515029",
+        "reviewer": "site-review-L3FPl1UX5-Nltuuhk8HlB2H5Kpl37H5NsGh63mrI7XM",
+        "source_sha256": "b9c5155889a8d4c82005af497279b2dd93c62314d7628b35b29eaff976137248",
+        "target_digest": "8b7a375578081e5cd4ba108c3fcc3d18d2488cf837c270c02efbd7cab5ecb61f"
+      },
       "source": {
         "authors": [
           "Mark Fannes",
@@ -37,7 +61,7 @@
         "revision": "24f23471d09e3185288f03e48d61eb7731515029",
         "sha256": "b9c5155889a8d4c82005af497279b2dd93c62314d7628b35b29eaff976137248"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8b7a375578081e5cd4ba108c3fcc3d18d2488cf837c270c02efbd7cab5ecb61f"
     }
   }

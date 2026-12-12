@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The paper uses positive finite dimensions. Fin 0 has empty trace, so dimension zero cannot admit even the first trace-one state in Lean.",
+      "clause": "three-labels-and-dimension",
+      "conclusion": "The bound concerns this same ensemble of three labelled states and their weights throughout.",
+      "definitions": "Each state is a square complex matrix using the same index set Fin d. Choosing a basis identifies each finite-dimensional complex state with such a matrix.",
+      "dependencies": "The correspondence uses the finite matrix type, the three labels and finite-dimensional coordinate identification.",
+      "hypotheses": "The following premises specify density matrices and a probability triple for these universal binders.",
+      "nonvacuity": "For dimension one, the scalar identity qualifies for each label and the uniform probability triple satisfies both weight premises.",
+      "quantifiers": "The leading universal binders range over every natural dimension and every triple of states and weights. The original labels one through three correspond to the three elements of Fin 3.",
+      "scope_and_credit": "The unrestricted dimension and exactly three states appear in the four authors’ Conjecture One on page ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient matrices satisfy both conditions when their trace is one. Repeated states are permitted by the indexed formulation.",
+      "clause": "density-states",
+      "conclusion": "These density matrices are exactly the inputs used in the weighted average and all pairs of root fidelities.",
+      "definitions": "A finite-dimensional density matrix is positive semidefinite and has trace one, which gives the two conjuncts on each complex matrix.",
+      "dependencies": "Mathlib matrix positive semidefiniteness and matrix trace express the physical state conditions on the common coordinate space.",
+      "hypotheses": "The state space is common to all three labels. Positivity here is semidefinite, and the trace is normalized to one.",
+      "nonvacuity": "A rank-one orthogonal projection onto a unit vector is positive semidefinite with trace one in every positive dimension.",
+      "quantifiers": "The conjunction of positivity and normalized trace is required separately for each of the three matrix labels.",
+      "scope_and_credit": "The density-matrix convention belongs to the original ensemble setup and the mixed-state fidelity definitions of the four authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A probability weight may vanish and a point mass may occur. The weighted matrix entry then vanishes whenever one of its two weights is zero.",
+      "clause": "ensemble-weights",
+      "conclusion": "These weights govern the mixture, the average of the three entropies and the square-root weights of the fidelity matrix.",
+      "definitions": "A real probability triple consists of nonnegative entries whose total is one. The Lean finite sum is over Fin 3.",
+      "dependencies": "The weight assumptions use the real order and a finite sum over three labels, and ensure nonnegative radicands in the weighted matrix.",
+      "hypotheses": "The pointwise inequality permits equality at zero, and the total-mass equality supplies unit normalization.",
+      "nonvacuity": "The uniform triple with each component one third satisfies the premises, and a triple with one component one also satisfies them.",
+      "quantifiers": "Each of the three real weights has its own nonnegativity check, and the single sum ranges over all three labels.",
+      "scope_and_credit": "The probabilities are the ensemble weights paired with the states in the original paper and used in Equations Two and Sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive square root of the adjoint product is defined for rank-deficient matrices, including the zero product for orthogonal pure states.",
+      "clause": "fidelity-trace-norm",
+      "conclusion": "Equation Eight is the square of this trace norm. The norm supplies the single root of fidelity used in Equation Sixteen.",
+      "definitions": "The adjoint times the matrix is positive semidefinite. The trace of its positive square root is the sum of singular values, and its real part equals that real trace.",
+      "dependencies": "The definition uses matrix conjugate transpose, multiplication, the positive square root from functional calculus, trace and real part.",
+      "hypotheses": "The expression used inside the norm is the product of the two positive square roots of the respective density matrices.",
+      "nonvacuity": "For two identical density matrices the square-root product equals the state and this norm evaluates to one.",
+      "quantifiers": "The norm definition applies to finite matrices and is used for each ordered pair of state labels in the ensemble.",
+      "scope_and_credit": "The trace-norm convention comes from the paper’s root of Uhlmann fidelity in Section Two. The later formal theorem uses the same norm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero weight gives a zero row and column. Diagonal congruence carries positivity of the unweighted matrix to the weighted matrix even then.",
+      "clause": "weighted-root-fidelity-matrix",
+      "conclusion": "The resulting matrix is the entropy input on the right of the asserted upper bound and has diagonal entries equal to the weights.",
+      "definitions": "Each entry is the square root of the product of the two weights times the trace norm of the product of their state square roots.",
+      "dependencies": "Equation Eight identifies the norm factor and Equation Sixteen fixes the weight factor. Proposition One gives unweighted positivity and normalization follows from the diagonal entries.",
+      "hypotheses": "The weights make their product nonnegative. Positive semidefiniteness of each density matrix gives its positive square root.",
+      "nonvacuity": "Three orthogonal rank-one projectors with uniform weights give a diagonal weighted matrix with each diagonal entry one third.",
+      "quantifiers": "The function of two indices gives every entry of the three-by-three matrix on the same pair of label types.",
+      "scope_and_credit": "The weighted root-fidelity matrix is the object defined by the four authors in Equation Sixteen. They credit D. Vanpeteghem for collaboration on Proposition One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero eigenvalue gives a zero contribution to the matrix product with the logarithm, as specified by the continuous scalar entropy convention.",
+      "clause": "von-neumann-entropy",
+      "conclusion": "The same entropy convention supplies all terms of the Holevo quantity and the upper bound.",
+      "definitions": "Positive eigenvalues contribute minus the product of the eigenvalue and its natural logarithm. Taking real part of the trace preserves the real scalar entropy.",
+      "dependencies": "Finite-dimensional functional calculus interprets the matrix logarithm spectrally, and matrix trace sums the spectral contributions.",
+      "hypotheses": "The matrices used here are positive semidefinite. The mixture inherits positivity, and the weighted matrix inherits it from Proposition One.",
+      "nonvacuity": "A pure density matrix has entropy zero. The uniform diagonal matrix on three labels has strictly positive entropy.",
+      "quantifiers": "The entropy expression is used for the mixture, the three individual states, and the weighted three-by-three matrix.",
+      "scope_and_credit": "Equation Two and the text on page three supply von Neumann entropy. The frozen manuscript makes the logarithm and kernel conventions explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero probability removes that label’s contributions to both sums. With one nonzero weight the two entropy terms cancel.",
+      "clause": "holevo-quantity",
+      "conclusion": "This real difference is exactly the expression on the left of the inequality in the frozen display.",
+      "definitions": "The quantity is the entropy of the average density matrix minus the weighted average of the individual entropies.",
+      "dependencies": "Equation Two supplies the definition. Lean casts weights to complex scalars for matrix scaling and uses real multiplication for the scalar entropy sum.",
+      "hypotheses": "Nonnegative weights of total mass one preserve the positive semidefinite trace-one condition for the average state.",
+      "nonvacuity": "The three orthogonal pure states with equal weights have zero average individual entropy and the entropy of a uniform three-point spectrum.",
+      "quantifiers": "Both sums enumerate the same three labels of the input ensemble. The definition applies to each universally quantified input triple.",
+      "scope_and_credit": "The article uses Holevo’s information quantity, cited in its reference seven, and applies it to the four authors’ three-state conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The claim includes pure and mixed density matrices, singular matrices, equal states, dimension one, and probability triples with zeros.",
+      "clause": "upper-bound",
+      "conclusion": "Equation Seventeen and the Lean proposition both place the Holevo quantity below or equal to the weighted root-fidelity matrix entropy.",
+      "definitions": "The left-hand side is the real Holevo difference and the right-hand side is the entropy of the weighted matrix whose entries use root fidelities.",
+      "dependencies": "Equations Two, Eight and Sixteen determine both sides. Proposition One explains positivity of the entropy input. The fixed Trureturing result proves the corresponding complete claim.",
+      "hypotheses": "The only input premises are the density conditions and the probability conditions. The matrix on the right is defined from those inputs.",
+      "nonvacuity": "Three equiweighted orthogonal pure states give equality with positive entropy and illustrate an admissible case of the upper bound.",
+      "quantifiers": "The concluding inequality is asserted for every choice of dimension, state triple and weight triple satisfying the preceding premises.",
+      "scope_and_credit": "This is Conjecture One of Fannes, de Melo, Roga and Życzkowski. Their preprint proves the pure-state case and gives weaker bounds. The fixed Trureturing declaration establishes the full claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cb87f35d95eb5c71091a101f67670f95c46edcfe298f7e915ba10dc94f56ff2e",
+  "repository": "lean4human/L4H-20261209-153453-33B6-FannesThreeStateRootFidelityHolevoBound",
+  "reviewer_operation": "site-review-L3FPl1UX5-Nltuuhk8HlB2H5Kpl37H5NsGh63mrI7XM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete statement on page ten of arXiv version one is Conjecture One, with exactly three states of arbitrary finite dimension. The ensemble setup and Equation Two give the states, probability weights, entropy and Holevo quantity. Equation Eight supplies the root-fidelity factor through the trace norm. Equation Sixteen defines the weighted matrix, Proposition One supplies its positivity, and Equation Seventeen gives the precise upper-bound direction. The frozen target includes pure and mixed states, zero weights and singular matrices. Zero dimension is excluded by trace one. The pure-state proof and weaker bounds reported in the original preprint retain their own scope. The fixed Trureturing result is credited separately as the later full proof.",
+  "source_digest": "b9c5155889a8d4c82005af497279b2dd93c62314d7628b35b29eaff976137248",
+  "target_id": "proposition"
+}

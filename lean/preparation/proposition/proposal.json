@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every three-state ensemble $\\mathcal E_3=\\{(p_i,\\rho_i)\\}_{i=1}^3$",
+      "id": "three-labels-and-dimension",
+      "lean_fragment": "∀ (d : ℕ) (ρ : Fin 3 → Matrix (Fin d) (Fin d) ℂ) (p : Fin 3 → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The three $\\rho_i$ are positive semidefinite complex matrices of trace one on a common space $\\mathbb C^d$ of arbitrary finite dimension $d\\ge 1$.",
+      "id": "density-states",
+      "lean_fragment": "(∀ i, (ρ i).PosSemidef ∧ (ρ i).trace = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real weights satisfy $p_i\\ge 0$ and $\\sum_{i=1}^3p_i=1$.",
+      "id": "ensemble-weights",
+      "lean_fragment": "(∀ i, 0 ≤ p i) →\n    (∑ i, p i) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $\\lVert A\\rVert_1=\\operatorname{Tr}\\sqrt{A^\\dagger A}$ is the trace norm.",
+      "id": "fidelity-trace-norm",
+      "lean_fragment": "open MatrixOrder in\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$[C_{\\sqrt F}(\\mathcal E_3)]_{ij}=\\sqrt{p_i p_j}\\,\\lVert\\sqrt{\\rho_i}\\sqrt{\\rho_j}\\rVert_1,$$",
+      "id": "weighted-root-fidelity-matrix",
+      "lean_fragment": "fun i j =>\n    ((Real.sqrt (p i * p j) *\n      FannesThreeState.traceNorm (CFC.sqrt (ρ i) * CFC.sqrt (ρ j)) : ℝ) : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The von Neumann entropy is $S(X)=-\\operatorname{Tr}(X\\log X)$, with the natural logarithm and $0\\log 0=0$.",
+      "id": "von-neumann-entropy",
+      "lean_fragment": "-(Matrix.trace (A * CFC.log A)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\chi(\\mathcal E_3)=S\\!\\left(\\sum_{i=1}^3 p_i\\rho_i\\right)-\\sum_{i=1}^3 p_i S(\\rho_i)\\le S(C_{\\sqrt F}(\\mathcal E_3)).$$",
+      "id": "holevo-quantity",
+      "lean_fragment": "FannesThreeState.entropy (∑ i, (p i : ℂ) • ρ i) -\n    ∑ i, p i * FannesThreeState.entropy (ρ i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\chi(\\mathcal E_3)=S\\!\\left(\\sum_{i=1}^3 p_i\\rho_i\\right)-\\sum_{i=1}^3 p_i S(\\rho_i)\\le S(C_{\\sqrt F}(\\mathcal E_3)).$$",
+      "id": "upper-bound",
+      "lean_fragment": "FannesThreeState.holevo p ρ ≤ FannesThreeState.entropy (FannesThreeState.rootFidelityMatrix p ρ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-24f23471d09e3185288f03e48d61eb7731515029",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the upper bound for a triple of density matrices in any common finite dimension with nonnegative probabilities summing to one. It includes singular states and zero weights. A separate fixed Trureturing theorem supplies the proof of the full bound.",
+      "credit": "Mark Fannes, Fernando de Melo, Wojciech Roga and Karol Życzkowski posed Conjecture One in the April 2011 preprint. They credit D. Vanpeteghem for collaboration on matrix positivity and prove the pure-state case in the paper. Trureturing supplies the later full formal proof.",
+      "motivation": "The Holevo quantity bounds the information accessible from a quantum ensemble. This conjecture bounds that quantity for three states using only their probabilities and pairwise root fidelities.",
+      "statement": "For every three-state ensemble $\\mathcal E_3=\\{(p_i,\\rho_i)\\}_{i=1}^3$, form the weighted root-fidelity matrix\n\n$$[C_{\\sqrt F}(\\mathcal E_3)]_{ij}=\\sqrt{p_i p_j}\\,\\lVert\\sqrt{\\rho_i}\\sqrt{\\rho_j}\\rVert_1,$$\n\nwhere $\\lVert A\\rVert_1=\\operatorname{Tr}\\sqrt{A^\\dagger A}$ is the trace norm. The von Neumann entropy is $S(X)=-\\operatorname{Tr}(X\\log X)$, with the natural logarithm and $0\\log 0=0$. Prove that\n\n$$\\chi(\\mathcal E_3)=S\\!\\left(\\sum_{i=1}^3 p_i\\rho_i\\right)-\\sum_{i=1}^3 p_i S(\\rho_i)\\le S(C_{\\sqrt F}(\\mathcal E_3)).$$",
+      "title": "Fannes–de Melo–Roga–Życzkowski Conjecture 1 on the three-state root-fidelity Holevo bound"
+    },
+    "zh": {
+      "contribution": "Lean 目标陈述同一任意有限维空间中三个密度矩阵的 Holevo 上界，概率非负且总和为一。它涵盖奇异态及零权重。另有固定版本的 Trureturing 定理证明完整上界。",
+      "credit": "Mark Fannes、Fernando de Melo、Wojciech Roga 与 Karol Życzkowski 在 2011 年 4 月的预印本中提出猜想一，并在该文中证明纯态情形。他们注明矩阵半正定性结论与 D. Vanpeteghem 合作获得。Trureturing 随后给出完整的形式化证明。",
+      "motivation": "Holevo 量给出从量子系综可获取信息的上界。该猜想仅用三态系综的概率权重和两两根保真度，为 Holevo 量给出上界。",
+      "statement": "对任意含三个量子态的系综 $\\mathcal E_3=\\{(p_i,\\rho_i)\\}_{i=1}^3$，定义加权根保真度矩阵\n\n$$[C_{\\sqrt F}(\\mathcal E_3)]_{ij}=\\sqrt{p_i p_j}\\,\\lVert\\sqrt{\\rho_i}\\sqrt{\\rho_j}\\rVert_1,$$\n\n其中 $\\lVert A\\rVert_1=\\operatorname{Tr}\\sqrt{A^\\dagger A}$ 是迹范数。冯诺依曼熵为 $S(X)=-\\operatorname{Tr}(X\\log X)$，采用自然对数并约定 $0\\log 0=0$。证明\n\n$$\\chi(\\mathcal E_3)=S\\!\\left(\\sum_{i=1}^3 p_i\\rho_i\\right)-\\sum_{i=1}^3 p_i S(\\rho_i)\\le S(C_{\\sqrt F}(\\mathcal E_3)).$$",
+      "title": "Fannes–de Melo–Roga–Życzkowski 关于三态系综根保真度 Holevo 上界的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-153453-33B6-FannesThreeStateRootFidelityHolevoBound",
+  "review_scope": {
+    "boundary_cases": "At dimension zero the trace-one assumption is impossible. At weight zero the corresponding row and column of the weighted matrix vanish. The zero eigenvalues of density matrices and of the weighted matrix contribute zero to entropy.",
+    "correspondence": {
+      "conclusion": "The real Holevo quantity is at most the von Neumann entropy of the weighted three-by-three root-fidelity matrix, in the same direction as Equation Seventeen.",
+      "correspondence": "Fin 3 enumerates the three labels and Fin d indexes the common matrix space. The Lean trace and functional-calculus expressions implement the trace norm and entropy, and the proposition quantifies the complete ensemble.",
+      "definitions": "Equation Two specifies entropy and the Holevo difference. Equation Eight writes fidelity as the square of a trace norm. Equation Sixteen weights the root fidelity by the square root of the product of the two probabilities.",
+      "hypotheses": "The three density matrices are positive semidefinite with unit trace on a common complex finite-dimensional space. Their real probability weights are nonnegative and sum to one.",
+      "reviewer": "site-review-L3FPl1UX5-Nltuuhk8HlB2H5Kpl37H5NsGh63mrI7XM",
+      "scope": "The target covers arbitrary finite dimension and any three mixed or pure states, including singular and repeated states and vanishing weights. The preprint attributes Conjecture One to its four authors and supplies the pure-state case.",
+      "source_statement": "Section Three, Conjecture One, printed and PDF page ten of arXiv version one, asks whether the Holevo quantity of any three-state ensemble of arbitrary dimension is at most the entropy of its weighted root-fidelity matrix."
+    },
+    "dependencies": "The target uses Mathlib matrix positivity, trace, conjugate transpose and continuous functional calculus. Proposition One of the paper gives positivity of the unweighted three-state matrix, which passes to the weighted matrix by diagonal congruence, including at zero weights.",
+    "domains": "The ambient matrices have complex entries. The weight vector, trace norm, entropy and Holevo quantity are real-valued. The output matrix is indexed by the same three labels for rows and columns.",
+    "nonvacuity": "In dimension one all three states can be the scalar identity with probabilities one third each. Dimension three also admits three orthogonal rank-one projectors with those probabilities.",
+    "preparer": "site-publication-24f23471d09e3185288f03e48d61eb7731515029",
+    "reviewer": "site-review-L3FPl1UX5-Nltuuhk8HlB2H5Kpl37H5NsGh63mrI7XM",
+    "source_sha256": "b9c5155889a8d4c82005af497279b2dd93c62314d7628b35b29eaff976137248",
+    "target_digest": "8b7a375578081e5cd4ba108c3fcc3d18d2488cf837c270c02efbd7cab5ecb61f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mark Fannes",
+      "Fernando de Melo",
+      "Wojciech Roga",
+      "Karol Życzkowski"
+    ],
+    "locator": "§3, Conjecture 1, printed and PDF p. 10. Eq. (16) defines the matrix and Eq. (17) states the bound. See Eq. (2), p. 3, for the entropy and Holevo quantity, and Eq. (8), p. 4, for fidelity.",
+    "path": "README.md",
+    "prior_credit": "The four authors prove positivity of the three-state root-fidelity matrix in Proposition 1, crediting collaboration with D. Vanpeteghem. They prove Conjecture 1 for pure states on pp. 10–11, and give weaker three-state bounds in Propositions 3 and 4. The cited fixed TrureTuring theorem proves the unrestricted Conjecture 1.",
+    "revision": "24f23471d09e3185288f03e48d61eb7731515029",
+    "sha256": "b9c5155889a8d4c82005af497279b2dd93c62314d7628b35b29eaff976137248"
+  },
+  "source_digest": "b9c5155889a8d4c82005af497279b2dd93c62314d7628b35b29eaff976137248",
+  "sources": {
+    "README.md": {
+      "sha256": "b9c5155889a8d4c82005af497279b2dd93c62314d7628b35b29eaff976137248"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen BigOperators Classical Matrix in\nopen scoped ComplexOrder MatrixOrder in\n\n/-- The trace norm, given by the trace of the positive square root of `Aᴴ * A`. -/\nnoncomputable def FannesThreeState.traceNorm {m n R : Type*} [Fintype m] [Fintype n] [RCLike R]\n    (A : Matrix m n R) : ℝ :=\n  open MatrixOrder in\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder Matrix.Norms.L2Operator CStarAlgebra\n\n/-- Von Neumann entropy on a finite density matrix, with zero contribution on its kernel. -/\nnoncomputable def FannesThreeState.entropy {n : Type*} [Fintype n] [DecidableEq n]\n    (A : Matrix n n ℂ) : ℝ :=\n  -(Matrix.trace (A * CFC.log A)).re\n\n/-- The Holevo quantity in Eq. (2). -/\nnoncomputable def FannesThreeState.holevo {n : Type*} [Fintype n] [DecidableEq n]\n    (p : Fin 3 → ℝ) (ρ : Fin 3 → Matrix n n ℂ) : ℝ :=\n  FannesThreeState.entropy (∑ i, (p i : ℂ) • ρ i) -\n    ∑ i, p i * FannesThreeState.entropy (ρ i)\n\n/-- The weighted matrix of root fidelities in Eq. (16). -/\nnoncomputable def FannesThreeState.rootFidelityMatrix {n : Type*} [Fintype n] [DecidableEq n]\n    (p : Fin 3 → ℝ) (ρ : Fin 3 → Matrix n n ℂ) : Matrix (Fin 3) (Fin 3) ℂ :=\n  fun i j =>\n    ((Real.sqrt (p i * p j) *\n      FannesThreeState.traceNorm (CFC.sqrt (ρ i) * CFC.sqrt (ρ j)) : ℝ) : ℂ)\n\n/-- Fannes, de Melo, Roga and Życzkowski, arXiv:1104.2271v1, Conjecture 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (ρ : Fin 3 → Matrix (Fin d) (Fin d) ℂ) (p : Fin 3 → ℝ),\n    (∀ i, (ρ i).PosSemidef ∧ (ρ i).trace = 1) →\n    (∀ i, 0 ≤ p i) →\n    (∑ i, p i) = 1 →\n    FannesThreeState.holevo p ρ ≤ FannesThreeState.entropy (FannesThreeState.rootFidelityMatrix p ρ)\n",
+    "state": "preparing",
+    "target_digest": "8b7a375578081e5cd4ba108c3fcc3d18d2488cf837c270c02efbd7cab5ecb61f"
+  },
+  "target_id": "proposition"
+}
